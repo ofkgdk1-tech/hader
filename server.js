@@ -46,10 +46,11 @@ function seed() {
     const d2 = new Date(); d2.setDate(d2.getDate() + 7);
     mem.events.push(
       { _id: '1', title: 'ورشة أساسيات البرمجة', description: 'ورشة للمبتدئين هتتعلم فيها أساسيات البرمجة وبناء أول موقع.', date: d1, location: 'الغردقة - مركز شباب', capacity: 20, createdAt: new Date() },
-      { _id: '2', title: 'ميت أب رواد الأعمال', description: 'لقاء لرواد الأعمال لتبادل الخبرات والأفكار والمشاريع.', date: d2, location: 'الغردقة - كافيه', capacity: 30, createdAt: new Date() }
-    );
-  }
+      { _id: '2', title: 'ميت أب رواد الأعمال', description: 'لقاء لرواد الأعمال لتبادل الأفكار والخبرات', location: 'الغردقة - كافيه', capacity: 30, date: d2, createdAt: new Date() },
+{ _id: '3', title: 'ورشة اللغة الإنجليزية للمبتدئين', description: 'محادثة ونطق وكلمات أساسية للمبتدئين', location: 'الغردقة - مكتبة مصر العامة', capacity: 25, date: d2, createdAt: new Date() }
+); 
 }
+  } 
 seed();
 
 async function getEvents() {
