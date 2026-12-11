@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تفاصيل الفعالية | حاضر</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,Tahoma}
+body{background:#f6f3ff;color:#1a1a2e}
+header{background:linear-gradient(135deg,#6d28d9,#f97316);color:#fff;padding:20px;text-align:center}
+.container{max-width:700px;margin:20px auto;padding:0 14px}
+.card{background:#fff;border-radius:16px;padding:20px;box-shadow:0 4px 20px rgba(0,0,0,.07)}
+input{width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:10px;font-size:16px}
+button{width:100%;background:#6d28d9;color:#fff;border:0;padding:13px;border-radius:10px;font-size:17px;font-weight:700;cursor:pointer}
+a{color:#6d28d9} .err{color:#dc2626;background:#fee2e2;padding:10px;border-radius:10px;margin:10px 0;display:none}
+.meta{color:#555;line-height:1.9;margin:10px 0}
+</style>
+</head>
+<body>
+<header><h1>🎉 حاضر</h1></header>
+<div class="container"><a href="/">← كل الفعاليات</a><div id="box" style="margin-top:14px">جاري التحميل...</div></div>
+<script>
+const id = new URLSearchParams(location.search).get('id');
+async function load(){
+  const r = await fetch('/api/events/'+id);
+  const e = await r.json();
+  document.getElementById('box').innerHTML = `
+  <div class="card"><h2>${e.title}</h2>
+  <div class="meta">📅 ${new Date(e.date).toLocaleString('ar-EG')}<br>📍 ${e.location}<br>${e.description}<br><b>الأماكن الفاضية: ${e.remaining} من ${e.capacity}</b></div>
+  <div class="err" id="err"></div>
+  <h3 style="margin:12px 0">سجل حضورك</h3>
+  <input id="name" placeholder="اسمك بالكامل">
+  <input id="email" placeholder="الايميل" type="email">
+  <input id="phone" placeholder="رقم الموبايل">
+  <button onclick="reg()">تأكيد التسجيل</button></div>`;
+}
+async function reg(){
+  const err = document.getElementById('err');
+  const body = {name:document.getElementById('name').value, email:document.getElementById('email').value, phone:document.getElementById('phone').value};
+  const r = await fetch('/api/events/'+id+'/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+  const d = await r.json();
+  if(!r.ok){ err.style.display='block'; err.textContent=d.error; return; }
+  location.href = '/success.html?code='+d.code;
+}
+load();
+</script>
+</body>
+</html>
