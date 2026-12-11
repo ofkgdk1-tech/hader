@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لوحة الأدمن | حاضر</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,Tahoma}
+body{background:#f6f3ff;padding:16px}
+.container{max-width:900px;margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.card{background:#fff;border-radius:14px;padding:16px;margin-bottom:14px;box-shadow:0 4px 16px rgba(0,0,0,.06)}
+input,textarea{width:100%;padding:11px;margin:6px 0;border:1px solid #ddd;border-radius:9px;font-size:15px}
+button{background:#6d28d9;color:#fff;border:0;padding:10px 16px;border-radius:9px;cursor:pointer;font-weight:700}
+button.red{background:#dc2626} button.gray{background:#eee;color:#333}
+table{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}
+td,th{border-bottom:1px solid #eee;padding:8px;text-align:right}
+</style>
+</head>
+<body>
+<div class="container">
+<header><h1>🛠️ لوحة الأدمن - حاضر</h1><div><a href="/" style="color:#6d28d9;font-weight:700">الرئيسية</a> <button class="gray" onclick="logout()">خروج</button></div></header>
+<div class="card"><h3>إضافة فعالية جديدة</h3>
+<input id="title" placeholder="اسم الفعالية">
+<textarea id="desc" placeholder="وصف الفعالية"></textarea>
+<input id="date" type="datetime-local">
+<input id="loc" placeholder="المكان">
+<input id="cap" type="number" placeholder="عدد الأماكن - مثلا 20">
+<button onclick="add()">إضافة الفعالية</button></div>
+<div id="list">جاري التحميل...</div>
+</div>
+<script>
+async function check(){
+  const r = await fetch('/api/admin/check');
+  const d = await r.json();
+  if(!d.isAdmin) location.href='/admin/login.html';
+}
+async function load(){
+  const r = await fetch('/api/admin/events');
+  if(r.status===401) return location.href='/admin/login.html';
+  const events = await r.json();
+  const box = document.getElementById('list');
+  box.innerHTML = '';
+  for(const e of events){
+    const rr = await fetch('/api/admin/events/'+e._id+'/registrations');
+    const regs = await rr.json();
+    const div = document.createElement('div');
+    div.className='card';
+    div.innerHTML = `<h3>${e.title}</h3><p style="color:#666">${new Date(e.date).toLocaleString('ar-EG')} - ${e.location} - السعة: ${e.capacity} - المسجلين: ${regs.length}</p>
+    <div style="margin-top:10px"><button class="red" onclick="del('${e._id}')">حذف</button></div>
+    <h4 style="margin-top:14px">المسجلين:</h4>
+    ${regs.length? `<table><tr><th>الاسم</th><th>الايميل</th><th>الموبايل</th><th>الكود</th></tr>${regs.map(x=>`<tr><td>${x.name}</td><td>${x.email}</td><td>${x.phone}</td><td><b>${x.code}</b></td></tr>`).join('')}</table>` : '<p style="color:#888">لسه مفيش مسجلين</p>'}`;
+    box.appendChild(div);
+  }
+}
+async function add(){
+  const body={title:document.getElementById('title').value,description:document.getElementById('desc').value,date:document.getElementById('date').value,location:document.getElementById('loc').value,capacity:document.getElementById('cap').value};
+  const r=await fetch('/api/admin/events',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+  if(!r.ok) return alert('املا كل الخانات');
+  alert('تمت الإضافة'); load();
+}
+async function del(id){ if(!confirm('متأكد تحذف؟')) return; await fetch('/api/admin/events/'+id,{method:'DELETE'}); load(); }
+async function logout(){ await fetch('/api/admin/logout',{method:'POST'}); location.href='/'; }
+check(); load();
+</script>
+</body>
+</html>
