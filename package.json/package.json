@@ -1,0 +1,15 @@
+{
+  "name": "hader",
+  "version": "1.0.0",
+  "description": "Hader - منصة الفعاليات",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "mongoose": "^8.5.0",
+    "express-session": "^1.18.0",
+    "dotenv": "^16.4.5"
+  }
+}
