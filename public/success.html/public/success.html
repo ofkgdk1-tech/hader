@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تم التسجيل | حاضر</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,Tahoma}
+body{background:#f6f3ff;text-align:center;padding:20px}
+.card{max-width:500px;margin:60px auto;background:#fff;padding:30px;border-radius:18px;box-shadow:0 4px 20px rgba(0,0,0,.08)}
+.code{font-size:32px;font-weight:900;color:#6d28d9;background:#f3e8ff;padding:14px;border-radius:12px;margin:16px 0;letter-spacing:2px}
+a{display:inline-block;background:#6d28d9;color:#fff;padding:12px 22px;border-radius:10px;text-decoration:none;font-weight:700;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="card">
+<div style="font-size:60px">✅</div>
+<h1>تم التسجيل بنجاح!</h1>
+<p style="margin:10px 0;color:#555">احتفظ بالكود ده، هتحتاجه يوم الفعالية</p>
+<div class="code" id="code">...</div>
+<p style="color:#888;font-size:14px">خد سكرين شوت للصفحة دي</p>
+<a href="/">الرجوع للرئيسية</a>
+</div>
+<script>
+document.getElementById('code').textContent = new URLSearchParams(location.search).get('code') || 'HD-XXXX';
+</script>
+</body>
+</html>
