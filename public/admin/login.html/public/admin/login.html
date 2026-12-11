@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>دخول المنظم | حاضر</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,Tahoma}
+body{background:#f6f3ff;display:flex;justify-content:center;align-items:center;min-height:100vh;padding:16px}
+.card{background:#fff;padding:28px;border-radius:18px;width:100%;max-width:400px;box-shadow:0 4px 20px rgba(0,0,0,.08);text-align:center}
+input{width:100%;padding:12px;margin:10px 0;border:1px solid #ddd;border-radius:10px;font-size:16px}
+button{width:100%;background:#6d28d9;color:#fff;border:0;padding:13px;border-radius:10px;font-size:17px;font-weight:700;cursor:pointer}
+.err{color:#dc2626;background:#fee2e2;padding:10px;border-radius:10px;margin:10px 0;display:none}
+</style>
+</head>
+<body>
+<div class="card">
+<h1>🔐 دخول المنظم</h1>
+<p style="color:#666;margin:10px 0">ادخل باسورد الأدمن عشان تفتح لوحة التحكم</p>
+<div class="err" id="err"></div>
+<input id="pass" type="password" placeholder="باسورد الأدمن">
+<button onclick="login()">دخول</button>
+<a href="/" style="display:block;margin-top:14px;color:#6d28d9">الرجوع للرئيسية</a>
+</div>
+<script>
+async function login(){
+  const r = await fetch('/api/admin/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:document.getElementById('pass').value})});
+  const d = await r.json();
+  if(!r.ok){ const e=document.getElementById('err'); e.style.display='block'; e.textContent=d.error; return; }
+  location.href='/admin/';
+}
+</script>
+</body>
+</html>
